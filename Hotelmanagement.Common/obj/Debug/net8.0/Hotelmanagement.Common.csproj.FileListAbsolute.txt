@@ -1,0 +1,11 @@
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\bin\Debug\net8.0\Hotelmanagement.Common.deps.json
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\bin\Debug\net8.0\Hotelmanagement.Common.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\bin\Debug\net8.0\Hotelmanagement.Common.pdb
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\Hotelmanagement.Common.GeneratedMSBuildEditorConfig.editorconfig
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\Hotelmanagement.Common.AssemblyInfoInputs.cache
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\Hotelmanagement.Common.AssemblyInfo.cs
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\Hotelmanagement.Common.csproj.CoreCompileInputs.cache
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\Hotelmanagement.Common.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\refint\Hotelmanagement.Common.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\Hotelmanagement.Common.pdb
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Common\obj\Debug\net8.0\ref\Hotelmanagement.Common.dll

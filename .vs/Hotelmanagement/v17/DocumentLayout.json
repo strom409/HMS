@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Hotel_management\\Hotelmanagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{80D6A9C7-E92B-490B-89CB-9D23532A5990}|Hotelmanagement\\Hotelmanagement.csproj|d:\\hotel_management\\hotelmanagement\\hotelmanagement\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{80D6A9C7-E92B-490B-89CB-9D23532A5990}|Hotelmanagement\\Hotelmanagement.csproj|solutionrelative:hotelmanagement\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{80D6A9C7-E92B-490B-89CB-9D23532A5990}|Hotelmanagement\\Hotelmanagement.csproj|d:\\hotel_management\\hotelmanagement\\hotelmanagement\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{80D6A9C7-E92B-490B-89CB-9D23532A5990}|Hotelmanagement\\Hotelmanagement.csproj|solutionrelative:hotelmanagement\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\Hotel_management\\Hotelmanagement\\Hotelmanagement\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Hotelmanagement\\Controllers\\UserController.cs",
+              "ToolTip": "D:\\Hotel_management\\Hotelmanagement\\Hotelmanagement\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Hotelmanagement\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T17:41:22.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\Hotel_management\\Hotelmanagement\\Hotelmanagement\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Hotelmanagement\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\Hotel_management\\Hotelmanagement\\Hotelmanagement\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Hotelmanagement\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-15T14:56:57.719Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

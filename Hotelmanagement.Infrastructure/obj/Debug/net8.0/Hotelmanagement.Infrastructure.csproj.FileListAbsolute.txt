@@ -1,0 +1,17 @@
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Infrastructure.deps.json
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Infrastructure.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Infrastructure.pdb
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Common.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Domain.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Common.pdb
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\bin\Debug\net8.0\Hotelmanagement.Domain.pdb
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.csproj.AssemblyReference.cache
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.AssemblyInfoInputs.cache
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.AssemblyInfo.cs
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelman.412D87C5.Up2Date
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\refint\Hotelmanagement.Infrastructure.dll
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\Hotelmanagement.Infrastructure.pdb
+D:\Hotel_management\Hotelmanagement\Hotelmanagement.Infrastructure\obj\Debug\net8.0\ref\Hotelmanagement.Infrastructure.dll

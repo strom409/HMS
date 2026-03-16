@@ -1,0 +1,10 @@
+﻿using Hotelmanagement.Domain.Entities;
+
+namespace Hotelmanagement.Repositories
+{
+    public interface IReservationRepository : IRepository<Reservation>
+    {
+        Task<Reservation?> GetByCodeAsync(string code, CancellationToken cancellationToken = default);
+        Task<IEnumerable<Reservation>> GetByGuestAsync(int guestId, CancellationToken cancellationToken = default);
+    }
+}

@@ -1,0 +1,19 @@
+﻿using AutoMapper;
+using Hotelmanagement.Application.DTOs;
+using Hotelmanagement.Domain.Entities;
+
+namespace Hotelmanagement.Application.Mapping
+{
+    public sealed class AutoMapperProfile : Profile
+    {
+        public AutoMapperProfile()
+        {
+            CreateMap<ReservationCreateDto, Reservation>()
+                .ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src => src.ExpectedTotal));
+
+            CreateMap<Reservation, ReservationReadDto>();
+            CreateMap<Hotel, HotelDto>();
+            CreateMap<Room, RoomDto>();
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Hotelmanagement.Common/1.0.0": {
+        "runtime": {
+          "Hotelmanagement.Common.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Hotelmanagement.Common/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
