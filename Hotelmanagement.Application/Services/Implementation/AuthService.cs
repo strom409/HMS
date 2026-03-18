@@ -3,8 +3,10 @@ using Hotelmanagement.Application.DTOs.Auth;
 using Hotelmanagement.Application.Helper;
 using Hotelmanagement.Application.Services.Interface;
 using Hotelmanagement.Common;
-using Hotelmanagement.Domain.Entities;
+using Hotelmanagement.Domain.Entities.Users;
+using Hotelmanagement.Domain.Enums;
 using Hotelmanagement.Domain.Repositories;
+using Hotelmanagement.Domain.Repositories.Users;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -13,16 +15,19 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace HRMS.DAL.Services.Implementation
+namespace Hotelmanagement.Application.Services.Implementation
 {
-    public class AuthService(IUserRepository userRepository
+    public class AuthService(
+        IUserRepository userRepository
         , IEmailService emailService
+        , IUserPasswordHistoryRepository userPasswordHistoryRepository
         , IGenericRepository<EmailVerification> emailVerifyRepository
         , IConfiguration configuration) : IAuthService
     {
         private readonly IUserRepository _userRepository = userRepository;
         private readonly IEmailService _emailService = emailService;
         private readonly IConfiguration _config = configuration;
+        private readonly IUserPasswordHistoryRepository _userPasswordHistoryRepository = userPasswordHistoryRepository;
         private readonly IGenericRepository<EmailVerification> _emailVerifyRepository = emailVerifyRepository;
 
 
@@ -35,6 +40,7 @@ namespace HRMS.DAL.Services.Implementation
         {
             try
             {
+                // check email already exist or not
                 var IsExist = await _userRepository.GetByEmailAsync(model.Email);
                 if (IsExist != null)
                 {
@@ -57,35 +63,40 @@ namespace HRMS.DAL.Services.Implementation
                     // Store the salt and hashed password
                     PasswordSalt = salt,
                     PasswordHash = hashedPassword,
-                    //outer register as a customer / client
-                    UserRole = (int)UserRoleEnum.Client,
+                    //outer register as a customer
+                    UserRole = (int)UserRoleEnum.Customer,
                     CreatedDate = DateTime.Now,
                     LastPasswordChangeDate = DateTime.Now,
                 };
 
+                // Begin a transaction
                 using var transaction = await _userRepository.BeginTransactionAsync();
 
                 try
                 {
+                    // Save the user to the database
                     await _userRepository.AddAsync(user);
 
-                    //var history = new UserPasswordHistory
-                    //{
-                    //    UserId = user.Id,
-                    //    PasswordSalt = salt,
-                    //    PasswordHash = hashedPassword,
-                    //    CreatedDate = DateTime.Now
-                    //};
-                    //await _passwordHistoryRepository.AddAsync(history);
+                    // Save password to maintain password history
+                    await _userPasswordHistoryRepository.AddAsync(new UserPasswordHistory
+                    {
+                        UserId = user.Id,
+                        PasswordSalt = salt,
+                        PasswordHash = hashedPassword,
+                        CreatedDate = DateTime.Now
+                    });
 
+                    // commit transaction
                     await transaction.CommitAsync();
 
+                    // send Otp to verify email
                     await _emailService.SendVerificationEmailAsync(user.Id, model.Email);
 
                     return new ResponseWrapper<object>(null, APIMessage.RegisterSuccess);
                 }
                 catch
                 {
+                    // Rollback the transaction if any error occurs
                     await transaction.RollbackAsync();
                     throw;
                 }
@@ -172,7 +183,10 @@ namespace HRMS.DAL.Services.Implementation
                         return new ResponseWrapper<object>(APIMessage.InvalidUserNamePassword);
                     }
                 }
-                else return new ResponseWrapper<object>(APIMessage.AccountNotExist);
+                else
+                {
+                    return new ResponseWrapper<object>(APIMessage.AccountNotExist);
+                }
             }
             catch (Exception)
             {
@@ -191,7 +205,10 @@ namespace HRMS.DAL.Services.Implementation
             {
                 var user = await _userRepository.GetByEmailAsync(username);
                 //return if user not found
-                if (user == null) return new ResponseWrapper<object>(APIMessage.AccountNotExist);
+                if (user == null)
+                {
+                    return new ResponseWrapper<object>(APIMessage.AccountNotExist);
+                }
 
                 var resetToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
                 var encodedToken = WebUtility.UrlEncode(resetToken);
@@ -231,10 +248,6 @@ namespace HRMS.DAL.Services.Implementation
                 //return if user not found
                 if (user == null) return new ResponseWrapper<object>(APIMessage.AccountNotExist);
 
-                //check old password
-                //if (!VerifyPassword(user.PasswordHash, model.OldPassword, user.PasswordSalt))
-                //    return new ResponseWrapper<object>(APIMessage.OldPasswordMismatch);
-
                 //check new password match with old password or not
                 if (!await IsPasswordValidAsync(user, model.NewPassword))
                     return new ResponseWrapper<object>(APIMessage.NewPasswordWarning);
@@ -260,14 +273,13 @@ namespace HRMS.DAL.Services.Implementation
                 await _userRepository.UpdateAsync(user);
 
                 //Save password to maintain password history
-                //_context.UserPasswordHistories.Add(new UserPasswordHistory
-                //{
-                //    UserId = user.Id,
-                //    PasswordSalt = newSalt,
-                //    PasswordHash = newPasswordHash,
-                //    CreatedDate = DateTime.Now
-                //});
-                //await _context.SaveChangesAsync();
+                await _userPasswordHistoryRepository.AddAsync(new UserPasswordHistory
+                {
+                    UserId = user.Id,
+                    PasswordSalt = newSalt,
+                    PasswordHash = newPasswordHash,
+                    CreatedDate = DateTime.Now
+                });
 
                 return new ResponseWrapper<object>(null, APIMessage.PasswordUpdated, true);
             }
@@ -310,15 +322,14 @@ namespace HRMS.DAL.Services.Implementation
                 //save updated details
                 await _userRepository.UpdateAsync(user);
 
-                ////Save password to maintain password history
-                //_context.UserPasswordHistories.Add(new UserPasswordHistory
-                //{
-                //    UserId = user.Id,
-                //    PasswordSalt = newSalt,
-                //    PasswordHash = newPasswordHash,
-                //    CreatedDate = DateTime.Now
-                //});
-                //await _context.SaveChangesAsync();
+                //Save password to maintain password history
+                await _userPasswordHistoryRepository.AddAsync(new UserPasswordHistory
+                {
+                    UserId = user.Id,
+                    PasswordSalt = newSalt,
+                    PasswordHash = newPasswordHash,
+                    CreatedDate = DateTime.Now
+                });
 
                 return new ResponseWrapper<object>(null, APIMessage.PasswordUpdated, true);
             }
@@ -351,7 +362,7 @@ namespace HRMS.DAL.Services.Implementation
                             otp.CreatedDate.HasValue &&
                             otp.Duration.HasValue)
                         {
-                            DateTime expirationDateTime = otp.CreatedDate.Value.AddMinutes((double)otp.Duration.Value);
+                            DateTime expirationDateTime = otp.CreatedDate.Value.AddMinutes(otp.Duration.Value);
 
                             // Check if the current UTC time is before or equal to the expiration time
                             if (DateTime.Now <= expirationDateTime)
@@ -394,7 +405,9 @@ namespace HRMS.DAL.Services.Implementation
             {
                 var user = await _userRepository.GetByEmailAsync(model.Email);
                 if (user == null)
+                {
                     return new ResponseWrapper<object>(APIMessage.AccountNotExist);
+                }
                 else
                 {
                     //send Otp to verify email
@@ -437,23 +450,18 @@ namespace HRMS.DAL.Services.Implementation
                 string newSalt = PasswordUtilities.GenerateSalt();
                 var passwordHash = HashPassword(newPassword, newSalt);
 
-                //// Check if new password matches any of the last 3 passwords
-                //var lastPasswords = await _context.UserPasswordHistories
-                //    .Where(ph => ph.UserId == user.Id)
-                //    .OrderByDescending(ph => ph.CreatedDate)
-                //    .Take(3)
-                //    .ToListAsync();
+                // Check if new password matches any of the last 3 passwords
+                var lastPasswords = await _userPasswordHistoryRepository.GetLastPasswordsAsync(user.Id, 3);
+                foreach (var passwordHistory in lastPasswords)
+                {
+                    var historySalt = passwordHistory.PasswordSalt;
+                    var historyHash = passwordHistory.PasswordHash;
 
-                //foreach (var passwordHistory in lastPasswords)
-                //{
-                //    var historySalt = passwordHistory.PasswordSalt;
-                //    var historyHash = passwordHistory.PasswordHash;
-
-                //    if (VerifyPassword(historyHash, newPassword, historySalt))
-                //    {
-                //        return false;
-                //    }
-                //}
+                    if (VerifyPassword(historyHash, newPassword, historySalt))
+                    {
+                        return false;
+                    }
+                }
 
                 return true;
             }

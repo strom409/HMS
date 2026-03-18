@@ -1,8 +1,8 @@
 using AutoMapper;
-using Hotelmanagement.Application.DTOs;
+using Hotelmanagement.Application.DTOs.Reservation;
 using Hotelmanagement.Application.Services.Interface;
-using Hotelmanagement.Domain.Entities;
-using Hotelmanagement.Domain.Repositories;
+using Hotelmanagement.Domain.Entities.Reservations;
+using Hotelmanagement.Domain.Repositories.Hotels;
 
 namespace Hotelmanagement.Application.Services.Implementation
 {

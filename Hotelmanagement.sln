@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36930.0 d17.14
+VisualStudioVersion = 17.14.36930.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hotelmanagement", "Hotelmanagement\Hotelmanagement.csproj", "{80D6A9C7-E92B-490B-89CB-9D23532A5990}"
 EndProject
@@ -10,8 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hotelmanagement.Infrastructure", "Hotelmanagement.Infrastructure\Hotelmanagement.Infrastructure.csproj", "{B5778070-831F-D862-8B55-13F36CF1400A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hotelmanagement.Domain", "Hotelmanagement.Domain\Hotelmanagement.Domain.csproj", "{7DE20DEE-E9DA-22CC-ECB1-41D9C9CE4931}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hotelmanagement.Common", "Hotelmanagement.Common\Hotelmanagement.Common.csproj", "{A00ED088-FE39-4444-9DE9-33D08C1765BA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,10 +33,6 @@ Global
 		{7DE20DEE-E9DA-22CC-ECB1-41D9C9CE4931}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7DE20DEE-E9DA-22CC-ECB1-41D9C9CE4931}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7DE20DEE-E9DA-22CC-ECB1-41D9C9CE4931}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A00ED088-FE39-4444-9DE9-33D08C1765BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A00ED088-FE39-4444-9DE9-33D08C1765BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A00ED088-FE39-4444-9DE9-33D08C1765BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A00ED088-FE39-4444-9DE9-33D08C1765BA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

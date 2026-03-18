@@ -4,8 +4,10 @@ using Hotelmanagement.Application.DTOs.User;
 using Hotelmanagement.Application.Helper;
 using Hotelmanagement.Application.Services.Interface;
 using Hotelmanagement.Common;
-using Hotelmanagement.Domain.Entities;
+using Hotelmanagement.Domain.Entities.Users;
+using Hotelmanagement.Domain.Enums;
 using Hotelmanagement.Domain.Repositories;
+using Hotelmanagement.Domain.Repositories.Users;
 using Microsoft.Extensions.Configuration;
 
 namespace Hotelmanagement.Application.Services.Implementation

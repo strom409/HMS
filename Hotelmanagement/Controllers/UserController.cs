@@ -10,7 +10,9 @@ using System.Security.Claims;
 namespace Hotelmanagement.Controllers
 {
     /// <summary>
-    /// This endpoint provides User related endpoints.
+    /// This controller is responsible for handling user-related operations in the Hotel Management system.
+    /// It provides endpoints for retrieving and updating user profiles, fetching user details by ID or email, managing a list of users with pagination and filtering, adding new users, updating existing users, and deleting users.
+    /// The controller ensures that only authorized users can access these endpoints based on their roles (Super Admin, Admin, etc.) and includes error handling and logging for better maintainability and debugging.
     /// </summary>
     /// <param name="userService"></param>
     /// <param name="webHostEnvironment"></param>
@@ -28,7 +30,7 @@ namespace Hotelmanagement.Controllers
         private readonly IWebHostEnvironment hostingEnvironment = webHostEnvironment;
 
         /// <summary>
-        /// Get current user profile details
+        /// This endpoint is used to Retrieves the profile information of the currently authenticated user.
         /// </summary>
         /// <returns></returns>
         [HttpGet("profile")]
@@ -50,8 +52,10 @@ namespace Hotelmanagement.Controllers
                 throw;
             }
         }
+
         /// <summary>
-        /// This endpoint is used to Updates user profile.
+        /// This endpoint is used to Updates the profile information of the currently authenticated user, including handling profile picture uploads.
+        /// The method validates the input, saves the profile picture if provided, and updates the user's profile information in the database.
         /// </summary>
         /// <param name="profileDto"></param>
         /// <returns></returns>
@@ -90,7 +94,8 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint is used to Retrieves user details by user ID
+        /// This endpoint is used to Retrieves user details by their unique identifier (ID).
+        /// It validates the input ID, fetches the user details from the service layer, and returns the appropriate response based on whether the user was found or if there were any errors during the process.
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -115,12 +120,12 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint is used to Retrieves user details by email.
+        /// This endpoint is used to Retrieves user details by their email address.
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
         [HttpGet("email/{email}")]
-        [Authorize(Policy = "AdminHRUserPolicy")]
+        [Authorize(Policy = "SuperAndAdminPolicy")]
         public async Task<IActionResult> GetUserDetailsByEmail([FromRoute] string email)
         {
             try
@@ -137,13 +142,14 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint is used to Retrieves a paginated list of users with sorting and search functionality.
+        /// This endpoint is used to Retrieves a paginated list of users based on the provided filter criteria, including sorting and searching capabilities.
+        /// It allows authorized users (Super Admin and Admin) to efficiently manage large datasets of users by providing metadata about the pagination and the list of users that match the filter criteria.
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpGet]
-        [Authorize(Policy = "AdminHRPolicy")]
-        public async Task<IActionResult> GetUserList([FromQuery] CommonFilterModel model)
+        [Authorize(Policy = "SuperAndAdminPolicy")]
+        public async Task<IActionResult> GetUserList([FromQuery] CommonFilterDto model)
         {
             try
             {
@@ -166,12 +172,12 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint is used to Adds a new user.
+        /// This endpoint is used to Adds a new user to the system, including handling profile picture uploads and validating the input data.
         /// </summary>
         /// <param name="userModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [Authorize(Policy = "AdminHRPolicy")]
+        [Authorize(Policy = "SuperAndAdminPolicy")]
         public async Task<IActionResult> AddUserDetails([FromForm] UserRequestDto userModel)
         {
             try
@@ -210,7 +216,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint is used to Updates an existing user's details.
+        /// This endpoint is used to Updates the details of an existing user, including handling profile picture uploads and validating the input data.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="userModel"></param>
@@ -262,7 +268,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint is used to Deletes a user by ID.
+        /// This endpoint is used to Deletes a user from the system based on their unique identifier (ID).
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -292,6 +298,12 @@ namespace Hotelmanagement.Controllers
         }
 
         #region Private
+        /// <summary>
+        /// This private method is used to save the profile picture uploaded by the user. It takes an IFormFile as input, checks if the directory for storing profile images exists (and creates it if it doesn't), and then saves the resized image to the filesystem.
+        /// The method returns the path of the saved profile picture, which can be stored in the user's profile information in the database.
+        /// </summary>
+        /// <param name="file"></param>
+        /// <returns></returns>
         private async Task<string> SaveProfilePic(IFormFile file)
         {
             var path = Path.Combine(hostingEnvironment.WebRootPath, "ProfileImage");

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to [Your App Name]</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+        .header {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .content {
+            padding: 20px;
+        }
+        .footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #888888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to Hotel Management System!</h1>
+        </div>
+        <div class="content">
+            <p>Dear {{UserName}},</p>
+            <p>Thank you for registering with us. Your account has been created successfully!</p>
+            <p>Your login details are as follows:</p>
+            <p><strong>Email:</strong> {{Email}}</p>
+            <p><strong>Temporary Password:</strong> {{TempPassword}}</p>
+            <p>Please make sure to change your password once you log in for the first time.</p>
+            <p>We are excited to have you on board and look forward to helping you!</p>
+        </div>
+        <div class="footer">
+            <p>If you have any questions, feel free to contact us at support@jkhms.com</p>
+            <p>Best regards,<br>Hotel Management System Team</p>
+        </div>
+    </div>
+</body>
+</html>

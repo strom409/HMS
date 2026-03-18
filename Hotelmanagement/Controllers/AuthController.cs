@@ -8,7 +8,8 @@ using System.Security.Claims;
 namespace Hotelmanagement.Controllers
 {
     /// <summary>
-    /// This endpoint provides User Auth related endpoints.
+    /// This controller is responsible for handling authentication-related operations such as user registration, login, password reset, email verification, and password change. It provides endpoints for these operations and interacts with the IAuthService to perform the necessary business logic.
+    /// The controller also includes error handling and logging to ensure that any issues are properly recorded and can be addressed.
     /// </summary>
     /// <param name="logger"></param>
     /// <param name="authService"></param>
@@ -23,7 +24,7 @@ namespace Hotelmanagement.Controllers
         private readonly IAuthService authService = authService;
 
         /// <summary>
-        /// this endpoint used  to register new user 
+        /// This endpoint used for user registration and this will create new user account with email verification OTP
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -51,7 +52,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint used for user authuntication 
+        /// This endpoint used for user login and this will generate access token and refresh token for valid user and also return user details
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -83,8 +84,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint used to request to Send Password Reset Link for reset password
-        /// and this send email to user account to reset
+        /// This Endpoint used to request reset password and this will generate reset token and send email to user with reset password instructions
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -106,7 +106,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This Endpoint used to submit reset password with reset token
+        /// This endpoint used to reset password with reset token and this will validate the reset token and if valid then reset the password for user
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -128,7 +128,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// This endpoint used to verify user account by OTP
+        /// This endpoint used to verify email confirmation OTP and this will validate the OTP for email verification and if valid then mark email as verified for user
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -149,7 +149,7 @@ namespace Hotelmanagement.Controllers
             }
         }
         /// <summary>
-        /// this endpoint used to send verification email
+        /// this endpoint used to send email verification OTP and this will generate new OTP and send email to user with new OTP for email verification
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -171,7 +171,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// this endpoint used to change password
+        /// This endpoint used to change password for logged in user and this will validate the old password and if valid then change the password for user with new password
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
@@ -202,7 +202,7 @@ namespace Hotelmanagement.Controllers
         }
 
         /// <summary>
-        /// Private function to get IP address
+        /// Private function to get IP address of the client from HttpContext, it first checks for the "X-Forwarded-For" header (used when behind a proxy) and if not found, it falls back to the remote IP address of the connection.
         /// </summary>
         /// <param name="httpContext"></param>
         /// <returns></returns>

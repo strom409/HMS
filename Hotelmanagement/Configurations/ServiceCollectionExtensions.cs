@@ -1,8 +1,11 @@
 using Hotelmanagement.Application.Services.Implementation;
 using Hotelmanagement.Application.Services.Interface;
 using Hotelmanagement.Domain.Repositories;
+using Hotelmanagement.Domain.Repositories.Hotels;
+using Hotelmanagement.Domain.Repositories.Users;
 using Hotelmanagement.Infrastructure.Repositories;
-using HRMS.DAL.Services.Implementation;
+using Hotelmanagement.Infrastructure.Repositories.Hotels;
+using Hotelmanagement.Infrastructure.Repositories.Users;
 
 namespace Hotelmanagement.Configurations
 {
@@ -22,9 +25,14 @@ namespace Hotelmanagement.Configurations
             //services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IUserPasswordHistoryRepository, UserPasswordHistoryRepository>();
+
+            services.AddScoped<IHotelRepository, HotelRepository>();
+            services.AddScoped<IRoomCategoryRepository, RoomCategoryRepository>();
+            services.AddScoped<IRoomRepository, RoomRepository>();
             services.AddScoped<IReservationRepository, ReservationRepository>();
 
-
+                       
 
             #endregion
 
@@ -32,8 +40,13 @@ namespace Hotelmanagement.Configurations
             #region Services
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IEmailService, EmailService>();
+            
+            services.AddScoped<IHotelService, HotelService>();
+            services.AddScoped<IRoomCategoryService, RoomCategoryService>();
+            services.AddScoped<IRoomService, RoomService>();
             services.AddScoped<IReservationService, ReservationService>();
-            services.AddTransient<IEmailService, EmailService>();
+
 
             //services.AddTransient<IMasterDataService, MasterDataService>();
             //services.AddTransient<IReportService, ReportService>();

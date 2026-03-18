@@ -9,7 +9,6 @@ namespace Hotelmanagement.Domain.Entities
 
         [Required]
         public string Name { get; set; } = null!;
-
         public string? Description { get; set; }
 
         [Column(TypeName = "decimal(18,2)")]

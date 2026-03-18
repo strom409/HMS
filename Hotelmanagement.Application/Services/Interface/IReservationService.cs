@@ -1,4 +1,4 @@
-using Hotelmanagement.Application.DTOs;
+using Hotelmanagement.Application.DTOs.Reservation;
 
 namespace Hotelmanagement.Application.Services.Interface
 {

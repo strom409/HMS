@@ -90,6 +90,10 @@ namespace Hotelmanagement.Configurations
                 // Policy that allows admin role only
                 .AddPolicy("AdminPolicy", policy =>
                     policy.RequireRole("Admin"))
+                // Policy that allows superadmin and admin role only
+                .AddPolicy("SuperAndAdminPolicy", policy =>
+                    policy.RequireRole("Admin", "SuperAdmin"))
+
                 // Policy that allows employee role only
                 .AddPolicy("UserPolicy", policy =>
                     policy.RequireRole("User"))

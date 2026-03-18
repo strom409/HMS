@@ -1,12 +1,14 @@
-using AutoMapper;
-using Hotelmanagement.Application.DTOs;
+using Hotelmanagement.Application.DTOs.Reservation;
+using Hotelmanagement.Application.DTOs.Room;
 using Hotelmanagement.Application.DTOs.User;
-using Hotelmanagement.Domain.Entities;
+using Hotelmanagement.Domain.Entities.Reservations;
+using Hotelmanagement.Domain.Entities.Rooms;
+using Hotelmanagement.Domain.Entities.Users;
 using HRMS.BLL.Models.User;
 
 namespace Hotelmanagement.Application.Mapping
 {
-    public sealed class AutoMapperProfile : Profile
+    public sealed class AutoMapperProfile : AutoMapper.Profile
     {
         public AutoMapperProfile()
         {
@@ -53,13 +55,8 @@ namespace Hotelmanagement.Application.Mapping
                .ForMember(dest => dest.IsActive, opt => opt.MapFrom(src => src.IsActive))
                .ForMember(dest => dest.IsVerified, opt => opt.MapFrom(src => src.IsVerified));
 
-            
-            CreateMap<ReservationCreateDto, Reservation>()
-                .ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src => src.ExpectedTotal));
+         
 
-            CreateMap<Reservation, ReservationReadDto>();
-            CreateMap<Hotel, HotelDto>();
-            CreateMap<Room, RoomDto>();
         }
     }
 }

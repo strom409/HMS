@@ -11,7 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Hotelmanagement.Common\Hotelmanagement.Common.csproj" />
     <ProjectReference Include="..\Hotelmanagement.Domain\Hotelmanagement.Domain.csproj" />
   </ItemGroup>
 </Project>

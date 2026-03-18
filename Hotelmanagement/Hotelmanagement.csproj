@@ -24,7 +24,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Hotelmanagement.Application\Hotelmanagement.Application.csproj" />
-    <ProjectReference Include="..\Hotelmanagement.Common\Hotelmanagement.Common.csproj" />
     <ProjectReference Include="..\Hotelmanagement.Infrastructure\Hotelmanagement.Infrastructure.csproj" />
     <ProjectReference Include="..\Hotelmanagement.Domain\Hotelmanagement.Domain.csproj" />
   </ItemGroup>

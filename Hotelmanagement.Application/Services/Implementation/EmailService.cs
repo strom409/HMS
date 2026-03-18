@@ -6,8 +6,8 @@ using System.Security.Cryptography;
 using System.Text;
 using Hotelmanagement.Application.DTOs;
 using Hotelmanagement.Domain.Repositories;
-using Hotelmanagement.Domain.Entities;
 using Hotelmanagement.Application.Services.Interface;
+using Hotelmanagement.Domain.Entities.Users;
 
 namespace Hotelmanagement.Application.Services.Implementation
 {

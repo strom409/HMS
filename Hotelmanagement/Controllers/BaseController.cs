@@ -7,7 +7,8 @@ using System.Security.Claims;
 namespace Hotelmanagement.Controllers
 {
     /// <summary>
-    /// Its base Controller shared for all
+    /// This is the base controller for all other controllers in the application. It provides common functionality such as decoding JWT tokens to extract user information and retrieving claim values from the token.
+    /// This allows derived controllers to easily access user information without having to duplicate code for token decoding and claim retrieval.
     /// </summary>
     [Route("api/[controller]")]
     [Produces("application/json")]
@@ -15,7 +16,8 @@ namespace Hotelmanagement.Controllers
     public class BaseController : ControllerBase
     {
         /// <summary>
-        /// method to get values from JWT token.
+        /// This method decodes the JWT token from the Authorization header of the incoming HTTP request and extracts user information such as UserId, Username, Email, Role, and Jti (JWT ID) from the token claims.
+        /// It returns a JWTUserDto object containing this information. If the token is missing or invalid, it will throw an exception.
         /// </summary>
         /// <returns></returns>
         protected JWTUserDto DecodeJWT()
@@ -71,12 +73,31 @@ namespace Hotelmanagement.Controllers
             }
             return userModel;
         }
-
+        /// <summary>
+        /// This property retrieves the current user's ID from the JWT token claims.
+        /// It uses the GetClaimValue method to extract the value of the NameIdentifier claim,
+        /// which is expected to contain the user's ID. If the claim is missing or invalid, it throws an UnauthorizedAccessException.
+        /// </summary>
         protected int CurrentUserId => GetClaimValue<int>(ClaimTypes.NameIdentifier);
+        /// <summary>
+        /// This property retrieves the current user's username from the JWT token claims.
+        /// </summary>
         protected string UserRole => GetClaimValue<string>(ClaimTypes.Role);
+        /// <summary>
+        /// This property retrieves the current user's email from the JWT token claims.
+        /// </summary>
         protected string UserEmail => GetClaimValue<string>(ClaimTypes.Email);
 
-
+        /// <summary>
+        /// This private method is a generic method that retrieves the value of a specified claim type from the JWT token claims.
+        /// It checks if the claim exists and has a value, and if so, it converts the claim value to the specified type T using a TypeConverter.
+        /// If the claim is missing or invalid, it throws an UnauthorizedAccessException.
+        /// This method is used by the CurrentUserId, UserRole, and UserEmail properties to retrieve specific claim values from the token.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="claimType"></param>
+        /// <returns></returns>
+        /// <exception cref="UnauthorizedAccessException"></exception>
         private T GetClaimValue<T>(string claimType)
         {
             // Check if the User or Identity exists

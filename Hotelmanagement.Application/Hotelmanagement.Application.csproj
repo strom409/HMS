@@ -6,8 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Hotelmanagement.Common\Hotelmanagement.Common.csproj" />
     <ProjectReference Include="..\Hotelmanagement.Domain\Hotelmanagement.Domain.csproj" />
+    <ProjectReference Include="..\Hotelmanagement.Infrastructure\Hotelmanagement.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="16.1.1" />

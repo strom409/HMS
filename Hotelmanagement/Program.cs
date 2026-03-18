@@ -1,10 +1,12 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Hotelmanagement.Application.Mapping;
-using Hotelmanagement.Common.Extensions;
 using Hotelmanagement.Configurations;
+using Hotelmanagement.Domain.Extensions;
 using Hotelmanagement.Infrastructure.Data;
+using Hotelmanagement.Middleware;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Serilog;
 
@@ -77,6 +79,7 @@ builder.Services.RegisterApplicationServices();
 builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddProfile<AutoMapperProfile>();
+    cfg.AddProfile<HotelMappingProfile>();
 });
 
 // Register IHttpContextAccessor
@@ -138,7 +141,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 //config exception middleware
-//app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure RateLimiting middleware
 app.UseRateLimiter();

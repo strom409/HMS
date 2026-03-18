@@ -1,4 +1,4 @@
-using Hotelmanagement.Domain.Entities;
+using Hotelmanagement.Domain.Entities.Users;
 
 namespace Hotelmanagement.Application.Services.Interface
 {
